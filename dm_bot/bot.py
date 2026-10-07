@@ -169,8 +169,10 @@ class Assistant:
                         except Exception: pass
                 now = time.time()
                 self.pending = {i:p for i,p in self.pending.items() if now-p['date'] < 23*3600}
-            except (urllib.error.URLError, RuntimeError, TimeoutError):
-                print('Connection problem. Retrying in 5 seconds.'); time.sleep(5)
+           except (urllib.error.URLError, RuntimeError, TimeoutError) as e:
+    detail = str(e) if isinstance(e, RuntimeError) else type(e).__name__
+    print('Telegram polling failed:', detail, flush=True)
+    time.sleep(5)
 
 def load_config():
     from dotenv import load_dotenv
